@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FASEA Practice Exam — Pre-Exam Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1217;
+    --paper: #f5f1ea;
+    --paper-warm: #ede5d3;
+    --rule: #2a2f38;
+    --accent: #b8392f;
+    --accent-dark: #8a2a23;
+    --gold: #c9a449;
+    --slate: #5a6470;
+    --success: #2d6a4f;
+    --danger: #b8392f;
+    --muted: #8b8378;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(184,57,47,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(201,164,73,0.05) 0%, transparent 45%);
+  }
+
+  /* ---------- Shared ---------- */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 28px 120px; }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ---------- Cover ---------- */
+  #cover { max-width: 720px; margin: 60px auto; padding: 28px; }
+  .cover-mark {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .cover-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(38px, 6vw, 56px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    font-variation-settings: 'opsz' 144;
+  }
+  .cover-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .cover-sub {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--slate);
+    font-style: italic;
+    margin-bottom: 36px;
+  }
+  .cover-rule {
+    height: 1px;
+    background: var(--ink);
+    width: 60px;
+    margin-bottom: 32px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .meta-item .meta-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .meta-item .meta-v {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .instructions {
+    background: var(--paper-warm);
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 28px 30px;
+    margin-bottom: 36px;
+    border-radius: 2px;
+  }
+  .instructions h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .instructions ol {
+    padding-left: 22px;
+    font-size: 15px;
+  }
+  .instructions li { margin-bottom: 8px; }
+  .instructions strong { color: var(--accent-dark); font-weight: 600; }
+
+  .name-field {
+    margin-bottom: 28px;
+  }
+  .name-field label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .name-field input {
+    width: 100%;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    outline: none;
+    color: var(--ink);
+  }
+  .name-field input:focus { border-bottom-color: var(--accent); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* ---------- Exam header (sticky) ---------- */
+  #exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
+  }
+  #exam-header .inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .header-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .header-progress .cur { font-size: 18px; color: var(--accent); font-weight: 600; }
+  .header-progress .total { color: var(--muted); }
+  .header-name {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--slate);
+    font-style: italic;
+  }
+  .timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 18px;
+    padding: 6px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .timer.warn { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+  .progress-bar {
+    height: 2px;
+    background: rgba(0,0,0,0.08);
+    margin-top: 12px;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  /* ---------- Question area ---------- */
+  .scenario-box {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+    padding: 26px 30px;
+    margin-bottom: 28px;
+    border-radius: 0 2px 2px 0;
+  }
+  .scenario-box .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .scenario-box h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .scenario-box .narrative {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #2a2e35;
+    white-space: pre-line;
+  }
+
+  .question-card {
+    background: white;
+    padding: 32px 34px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    border-radius: 2px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .q-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+  .q-topic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(184,57,47,0.08);
+    padding: 4px 9px;
+    border-radius: 2px;
+  }
+  .q-stem {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+    margin-bottom: 26px;
+    color: var(--ink);
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: white;
+    align-items: flex-start;
+  }
+  .option:hover { border-color: var(--ink); background: var(--paper-warm); }
+  .option.selected {
+    border-color: var(--accent);
+    background: rgba(184,57,47,0.05);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .option-letter {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--accent);
+    min-width: 22px;
+    line-height: 1.4;
+  }
+  .option-text {
+    font-size: 15px;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .option input { display: none; }
+
+  /* ---------- Navigation ---------- */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    gap: 20px;
+  }
+  .question-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 20px 0;
+    justify-content: center;
+  }
+  .pill {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(0,0,0,0.2);
+    background: white;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+  }
+  .pill.answered {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .pill.current {
+    border-color: var(--accent);
+    border-width: 2px;
+    transform: scale(1.1);
+  }
+  .pill:hover { border-color: var(--accent); }
+
+  /* ---------- Results ---------- */
+  #results {
+    padding-top: 20px;
+  }
+  .result-cover {
+    text-align: left;
+    padding: 32px 0 40px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 36px;
+  }
+  .result-cover .result-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .result-cover h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 600;
+    line-height: 1.05;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .result-cover .candidate {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--slate);
+  }
+  .result-summary {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+    align-items: end;
+  }
+  .score-big {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(64px, 10vw, 100px);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .score-big .pct { font-size: 0.45em; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .score-big.pass { color: var(--success); }
+  .score-big.fail { color: var(--danger); }
+  .summary-stat .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .summary-stat .v {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+  }
+  .verdict {
+    padding: 24px 30px;
+    margin-bottom: 40px;
+    border-left: 4px solid;
+  }
+  .verdict.pass { background: rgba(45,106,79,0.08); border-color: var(--success); }
+  .verdict.fail { background: rgba(184,57,47,0.06); border-color: var(--danger); }
+  .verdict h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .verdict p {
+    font-size: 15px;
+    color: var(--slate);
+  }
+
+  .review-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .review-section .review-sub {
+    font-style: italic;
+    color: var(--slate);
+    margin-bottom: 28px;
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+  }
+  .review-item {
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    page-break-inside: avoid;
+  }
+  .review-item:last-child { border-bottom: none; }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .review-q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .review-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .review-status.correct { background: var(--success); color: white; }
+  .review-status.wrong { background: var(--danger); color: white; }
+  .review-status.skipped { background: var(--muted); color: white; }
+  .review-stem {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .review-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .review-opt {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 2px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .review-opt .letter {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    min-width: 18px;
+    color: var(--muted);
+  }
+  .review-opt.correct-answer {
+    background: rgba(45,106,79,0.08);
+    border-color: var(--success);
+  }
+  .review-opt.correct-answer .letter { color: var(--success); }
+  .review-opt.your-wrong {
+    background: rgba(184,57,47,0.06);
+    border-color: var(--danger);
+    text-decoration: line-through;
+    text-decoration-color: rgba(184,57,47,0.5);
+  }
+  .review-opt.your-wrong .letter { color: var(--danger); text-decoration: none; }
+  .review-opt .marker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .explanation {
+    background: var(--paper-warm);
+    padding: 18px 22px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-line;
+    border-radius: 2px;
+    border-left: 2px solid var(--gold);
+  }
+  .explanation strong {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .print-note {
+    padding: 16px 20px;
+    background: rgba(201,164,73,0.12);
+    border-left: 3px solid var(--gold);
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  /* ---------- Modals / overlays ---------- */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(14,18,23,0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--paper);
+    padding: 36px 40px;
+    max-width: 460px;
+    border-radius: 2px;
+    border-top: 4px solid var(--accent);
+  }
+  .modal h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .modal p {
+    margin-bottom: 20px;
+    color: var(--slate);
+    font-size: 15px;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+
+  /* Scenario continued styling */
+  .scenario-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .scenario-box-continued {
+    background: rgba(237,229,211,0.55);
+    border-left-width: 2px;
+  }
+  .scenario-box-continued .scenario-body { padding-top: 6px; }
+  .scenario-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+  }
+  .scenario-toggle:hover { background: var(--ink); color: var(--paper); }
+  .scenario-jump {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(0,0,0,0.18);
+    text-align: right;
+  }
+  .scenario-jump a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+  .scenario-jump a:hover { color: var(--accent-dark); }
+
+  /* ---------- Print ---------- */
+  @media print {
+    @page { margin: 18mm 14mm; }
+    body { background: white; }
+    body::before, body::after { display: none; }
+    #exam-header, .results-actions, .print-note, .modal-bg { display: none !important; }
+    .review-section h2, .result-cover h1 { color: black !important; }
+    .review-item { break-inside: avoid; page-break-inside: avoid; }
+    .wrap { padding: 0; max-width: 100%; }
+    .review-opt { background: white !important; }
+    .review-opt.correct-answer { border: 2px solid var(--success) !important; background: white !important; }
+    .review-opt.your-wrong { border: 2px solid var(--danger) !important; background: white !important; }
+    .explanation { background: #f5f0e6 !important; }
+    .score-big { color: var(--ink) !important; }
+  }
+
+  /* hidden state */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER SCREEN ============ -->
+<div id="cover" class="wrap">
+  <span class="cover-mark">Practice Paper · Pre-Exam</span>
+  <h1 class="cover-title">The <em>FASEA</em><br>Practice Exam</h1>
+  <p class="cover-sub">Code of Ethics &middot; Corporations Act &middot; Behavioural Finance &middot; AML/CTF &middot; SMSF</p>
+  <div class="cover-rule"></div>
+
+  <div class="cover-meta">
+    <div class="meta-item"><div class="meta-k">Questions</div><div class="meta-v" id="cover-count">20</div></div>
+    <div class="meta-item"><div class="meta-k">Time</div><div class="meta-v">50 min</div></div>
+    <div class="meta-item"><div class="meta-k">Pass Mark</div><div class="meta-v">70%</div></div>
+    <div class="meta-item"><div class="meta-k">Format</div><div class="meta-v">Multiple Choice</div></div>
+  </div>
+
+  <div class="instructions">
+    <h3>Before you begin</h3>
+    <ol>
+      <li>Enter your name below — it will appear on your printed result.</li>
+      <li>The exam has <strong>one scenario block (5 linked questions)</strong> followed by 15 standalone questions across the syllabus.</li>
+      <li>You have <strong>50 minutes</strong> from the moment you press Start. The timer cannot be paused.</li>
+      <li>You can <strong>move between questions</strong> freely using Next, Previous, or the question pills at the bottom of each page.</li>
+      <li>When the timer expires the exam <strong>auto-submits</strong> with whatever you have answered.</li>
+      <li>After submitting, your results page will show every question, your answer, the correct answer, and a full explanation. <strong>Save the results as a PDF</strong> (browser Print &rarr; Save as PDF) and send to your supervisor.</li>
+      <li>This is a difficult paper. Treat it like the real thing: no notes, no breaks, no internet.</li>
+    </ol>
+  </div>
+
+  <div class="name-field">
+    <label for="student-name">Candidate name</label>
+    <input id="student-name" type="text" placeholder="Type your full name" autocomplete="off">
+  </div>
+
+  <button class="btn btn-primary" id="start-btn">Begin exam &rarr;</button>
+</div>
+
+<!-- ============ EXAM SCREEN ============ -->
+<div id="exam" class="hidden">
+  <div id="exam-header">
+    <div class="inner">
+      <div class="header-left">
+        <div class="header-progress">
+          Question <span class="cur" id="cur-q">1</span><span class="total"> / <span id="tot-q">20</span></span>
+        </div>
+        <div class="header-name" id="header-name"></div>
+      </div>
+      <div class="timer" id="timer">50:00</div>
+    </div>
+    <div class="progress-bar"><div class="fill" id="prog-fill" style="width:5%"></div></div>
+  </div>
+
+  <div class="wrap">
+    <div id="question-container"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="prev-btn">&larr; Previous</button>
+      <button class="btn btn-primary" id="next-btn">Next &rarr;</button>
+    </div>
+
+    <div class="question-pills" id="pills"></div>
+
+    <div style="text-align:center; margin-top: 20px;">
+      <button class="btn btn-primary" id="submit-btn" style="background: var(--accent);">Submit exam</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESULTS SCREEN ============ -->
+<div id="results" class="hidden">
+  <div class="wrap">
+    <div class="result-cover">
+      <div class="result-mark">FASEA Practice Exam · Results</div>
+      <h1>Examination<br>Report</h1>
+      <div class="candidate" id="result-name"></div>
+      <div style="margin-top:8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);" id="result-date"></div>
+    </div>
+
+    <div class="result-summary">
+      <div>
+        <div class="summary-stat">
+          <div class="k">Final Score</div>
+        </div>
+        <div class="score-big" id="score-big">—<span class="pct">%</span></div>
+      </div>
+      <div class="summary-stat">
+        <div class="k">Correct</div>
+        <div class="v" id="stat-correct">—</div>
+      </div>
+      <div class="summary-stat">
+        <div class="k">Incorrect</div>
+        <div class="v" id="stat-wrong">—</div>
+      </div>
+      <div class="summary-stat">
+        <div class="k">Time Used</div>
+        <div class="v" id="stat-time">—</div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <h3 id="verdict-title"></h3>
+      <p id="verdict-text"></p>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn btn-primary" onclick="window.print()">Save as PDF (Print)</button>
+      <button class="btn btn-secondary" onclick="location.reload()">Retake exam</button>
+    </div>
+
+    <div class="print-note">
+      <strong>To submit your result:</strong> press the <em>Save as PDF</em> button above (or use your browser's Print menu and choose "Save as PDF" as the destination). Send the PDF to your supervisor.
+    </div>
+
+    <div class="review-section">
+      <h2>Question-by-question review</h2>
+      <p class="review-sub">Your answer, the correct answer, and the reasoning for each question.</p>
+      <div id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Submit confirmation modal -->
+<div class="modal-bg" id="submit-modal">
+  <div class="modal">
+    <h3>Submit exam?</h3>
+    <p id="submit-modal-text">You have answered <span id="answered-count"></span> of <span id="total-count"></span> questions. Once submitted, you cannot change your answers.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="submit-cancel">Keep going</button>
+      <button class="btn btn-primary" id="submit-confirm">Submit now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Time's up modal -->
+<div class="modal-bg" id="time-modal">
+  <div class="modal">
+    <h3>Time's up</h3>
+    <p>The 50 minutes are over. Your exam will now be submitted with the answers you have so far.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="time-ok">View results</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXAM = {"title": "FASEA Code & Corporations Act — Practice Exam", "subtitle": "Pre-exam practice paper • 20 questions • 50 minutes", "duration_seconds": 3000, "pass_mark": 70, "scenario": {"id": "S5", "title": "Scenario — Sandford Advisory Group (Harper & Dmitri)", "narrative": "Dmitri is an experienced adviser at Sandford Advisory Group. His client Harper pays a 1.1% ongoing advice fee deducted monthly from her managed account platform.\n\nThe facts of the arrangement are as follows: no Fee Disclosure Statement has been issued in 16 months, no annual written consent has been obtained, fee deductions have continued throughout the period, only two brief phone calls are recorded on file, no formal annual review meeting has taken place, Harper's fact find has not been updated for over two years, and her portfolio has drifted significantly from the target allocation set in the original SOA.\n\nDuring a random internal compliance audit, the audit team discovers Dmitri told a junior adviser in an unrelated conversation: \"Harper never actually reads the statements — I've been doing this for years and she's never questioned a thing.\" Sandford's written compliance policies require a documented annual review for every ongoing fee client.", "questions": [{"n": 1, "stem": "Dmitri's statement to a junior adviser — \"Harper never actually reads the statements — I've been doing this for years and she's never questioned a thing\" — most directly reflects a failure of which Code Value?", "options": {"A": "Competence", "B": "Trustworthiness", "C": "Diligence", "D": "Fairness"}, "correct": "B", "explanation": "✓ B (Trustworthiness) — Trustworthiness requires acting in the client's interests reliably, whether or not the client is watching. Dmitri is relying on Harper's inattention to avoid scrutiny — the opposite of earning trust.\n\n✗ A (Competence) is about knowledge and skill. Dmitri knows what to do; he is choosing not to do it.\n✗ C (Diligence) is about thoroughness of professional work. There are Diligence failures in the file too, but the specific statement reveals attitude, not incomplete work.\n✗ D (Fairness) is about equitable treatment across clients. Exploiting one client's inattention is a trust issue, not a fairness one."}, {"n": 2, "stem": "Deducting fees without annual written consent breaches which provision?", "options": {"A": "s1041H — misleading or deceptive conduct", "B": "s962K — ongoing fee consent requirement", "C": "APP 11 — security of personal information", "D": "TASA — tax (financial) advice registration"}, "correct": "B", "explanation": "✓ B — s962K (as amended by the DBFO Act) requires the fee recipient to obtain the client's written consent at least every 12 months to continue an ongoing fee arrangement. Without consent, the arrangement terminates and fees cannot be lawfully deducted.\n\n✗ A — s1041H prohibits misleading or deceptive conduct. The specific fee-consent provision is s962K.\n✗ C — APP 11 governs security of personal information, not fee deduction.\n✗ D — TASA governs tax (financial) advice registration; not relevant here."}, {"n": 3, "stem": "Charging ongoing fees without meaningful service most likely breaches which FASEA Standard(s)?", "options": {"A": "Both Standards 2 and 7", "B": "Standard 2 only", "C": "Standard 7 only", "D": "Standard 12 only"}, "correct": "A", "explanation": "✓ A — Both apply. Standard 2 (integrity / client's best interests) is engaged because drawing fees while providing no service is an integrity failure. Standard 7 is engaged because fees must be fair, reasonable and represent value — fees for phantom service cannot satisfy this. The breach is both ethical (Standard 2) and fee-specific (Standard 7).\n\n✗ B understates — Standard 2 alone misses the fee-specific dimension.\n✗ C understates — Standard 7 alone misses the integrity dimension.\n✗ D — Standard 12 is about upholding the profession's standards; individual misconduct affects it indirectly, but the direct breaches are 2 and 7."}, {"n": 4, "stem": "Failure to keep adequate client records breaches which obligation?", "options": {"A": "Standard 8 — record keeping", "B": "Standard 4 — informed consent", "C": "APP 6 — use and disclosure", "D": "AML/CTF Act — reporting obligations"}, "correct": "A", "explanation": "✓ A — Standard 8 requires advisers to keep complete and accurate records of all client engagements, including meetings, reviews and decisions. Two brief phone notes over 16 months plainly does not satisfy this.\n\n✗ B — Standard 4 governs consent; record-keeping failures make consent hard to prove, but the primary breach is Standard 8.\n✗ C — APP 6 governs use and disclosure of personal information, not retention.\n✗ D — AML/CTF imposes specific record-keeping for designated services, but general engagement records fall under Standard 8."}, {"n": 5, "stem": "The licensee's systemic failure to monitor compliance most directly engages which provision?", "options": {"A": "s912A — general licensee obligations", "B": "s961B — best interests duty", "C": "s766B — financial product advice definition", "D": "s1012A — shorter PDS regime"}, "correct": "A", "explanation": "✓ A — s912A(1) imposes licensee-level general obligations including providing services efficiently, honestly and fairly, having adequate arrangements for managing conflicts, and taking reasonable steps to ensure representatives comply with financial services laws. A systemic failure to monitor and enforce compliance policies is a direct s912A breach.\n\n✗ B — s961B is the personal best interests duty on individual advisers; systemic failures attach to the licensee.\n✗ C — s766B defines what financial product advice is — it is not a supervision duty.\n✗ D — s1012A deals with PDSs."}]}, "standalone": [{"n": 6, "topic": "Best Interests Duty", "stem": "An adviser provides advice that technically satisfies the s961B safe harbour steps but recommends a product that clearly does not suit the client. Which of the following BEST describes this situation?", "options": {"A": "The adviser has met all obligations — safe harbour provides complete protection against any finding of breach", "B": "The safe harbour steps are satisfied but a breach of s961G may still arise independently if the advice was not appropriate", "C": "Completing safe harbour steps does not guarantee the advice was in the client's best interests — a breach may still be found", "D": "The adviser can rely on the safe harbour as a complete defence to any breach of obligation"}, "correct": "C", "explanation": "✓ C — The s961B safe harbour is process-based: step (g) requires the adviser to take \"any other step that would reasonably be regarded as being in the best interests of the client.\" Recommending a product that clearly does not suit the client means step (g) was never properly completed — the safe harbour itself collapses and a breach of s961B can be found.\n\n✗ A and ✗ D — Safe harbour is not a complete defence; it is a deeming pathway tied to genuine completion of all seven steps.\n✗ B — Frames the breach as s961G \"independently\". This is partly right but C captures the foundational point: completing the steps does not guarantee compliance with the best interests duty itself, because step (g) keeps the substantive inquiry alive."}, {"n": 7, "topic": "Best Interests Duty", "stem": "A licensee's Approved Product List contains 40 products. An adviser recommends one without independently assessing whether it is the most appropriate option for the specific client. Has the best interests duty been satisfied?", "options": {"A": "Yes — once a product appears on the APL the licensee has confirmed its suitability for all relevant client profiles", "B": "Yes — the adviser's sole obligation under s961B is to recommend a product from the approved product list", "C": "Not necessarily — APL inclusion is a compliance minimum; the adviser must still independently assess the product against the client's individual circumstances", "D": "Yes — the licensee's APL due diligence satisfies the adviser's individual best interests duty obligation"}, "correct": "C", "explanation": "✓ C — An APL is a compliance minimum at the licensee level. It does not discharge the adviser's individual obligation under s961B to assess whether the product suits the specific client.\n\n✗ A — APL inclusion confirms licensee due diligence, not individual client suitability.\n✗ B — s961B imposes an individual best interests duty on the adviser; the APL is a starting point, not a substitute for analysis.\n✗ D — Licensee-level due diligence does not transfer to or discharge the adviser's personal s961B obligation."}, {"n": 8, "topic": "Standard 6 / Broad Effects", "stem": "An adviser recommends rolling over a client's industry super fund into a new retail super product. The client will lose group insurance cover on the rollover. What should the adviser do before proceeding?", "options": {"A": "Specifically investigate and advise on the insurance implications of the rollover", "B": "Briefly mention the insurance loss in the SOA without detailed analysis", "C": "Only address the insurance issue if the client specifically raises it", "D": "Arrange automatic transfer of the insurance cover to the new fund"}, "correct": "A", "explanation": "✓ A — Under s961B(2)(e), the safe harbour requires the adviser to identify the client's existing financial products. Group insurance inside super is a financial product. Standard 6 also requires the adviser to consider the broad effects of acting on the advice — losing group cover can be catastrophic if the client is uninsurable elsewhere.\n\n✗ B — Brief mention is insufficient; the adviser must investigate and advise on the implications.\n✗ C — Waiting for the client to raise the issue inverts the adviser's proactive duty.\n✗ D — Insurance does not automatically transfer between super funds; the new fund will underwrite independently."}, {"n": 9, "topic": "Standard 3 / Conflicts", "stem": "An adviser has a conflict of interest from a referral arrangement. The client gives fully informed written consent after specific disclosure. Is this sufficient to satisfy Standard 3?", "options": {"A": "Yes — once the client provides informed written consent, Standard 3 is fully satisfied regardless of the nature of the conflict", "B": "Yes — Standard 3 requires only specific disclosure of the conflict and written consent from the informed client", "C": "Not necessarily — even with full disclosure and consent, if the conflict cannot be adequately managed the adviser must not proceed", "D": "Yes — provided the conflict is also disclosed generically in the Financial Services Guide given to the client"}, "correct": "C", "explanation": "✓ C — Standard 3 requires identification, disclosure AND management of conflicts. Even where consent is obtained, if the conflict cannot be adequately managed in the client's best interests, the adviser must not proceed. Consent does not transfer responsibility for the conflict.\n\n✗ A and ✗ B — Treat consent as a complete cure; Standard 3 imposes a substantive management obligation that consent alone does not satisfy.\n✗ D — Generic FSG disclosure is not specific disclosure of this particular conflict."}, {"n": 10, "topic": "Standard 4 / Consent", "stem": "An adviser tells a client \"there is some paperwork to sign — it's just standard stuff.\" The client does not read the documents and signs them. Has the adviser obtained valid consent under Standard 4 of the FASEA Code of Ethics?", "options": {"A": "Yes — the client voluntarily signed the documents without being coerced", "B": "No — the adviser must ensure consent is genuinely informed, not just voluntary", "C": "Yes — a signature or verbal confirmation is sufficient under Standard 4", "D": "No — consent under Standard 4 must always be witnessed by an independent third party"}, "correct": "B", "explanation": "✓ B — Standard 4 requires consent to be free, prior AND informed. By framing the documents as \"just standard stuff\", the adviser actively discouraged the client from engaging with the content, undermining the \"informed\" element.\n\n✗ A — Voluntariness alone is not sufficient.\n✗ C — A signature evidences voluntariness but not informed understanding.\n✗ D — Standard 4 does not require independent witnessing; the obligation sits on the adviser to ensure consent is genuine."}, {"n": 11, "topic": "Independence (s923A)", "stem": "An adviser operates as an employee of a bank's financial planning subsidiary. A client asks whether the adviser is 'independent'. Which of the following BEST describes the correct response?", "options": {"A": "Yes — independence refers to the adviser's personal approach to client service", "B": "No — an adviser employed by a bank subsidiary cannot use the term 'independent' under s923A", "C": "Yes — the adviser is independent provided they disclose the bank ownership", "D": "Yes — independence is a subjective concept that depends on the adviser's personal view"}, "correct": "B", "explanation": "✓ B — Under s923A, 'independent', 'impartial' and 'unbiased' can only be used by an adviser who: (i) does not receive commissions, volume-based payments or other gifts/benefits from product issuers; (ii) operates free of direct or indirect restrictions imposed by a product issuer; and (iii) is free of any conflict of interest that might arise from associations or relationships. Being employed by a bank subsidiary triggers structural conflicts that disqualify use of the term — regardless of disclosure.\n\n✗ A and ✗ D — s923A is an objective statutory test, not a personal or subjective concept.\n✗ C — Disclosure does not cure the structural restriction in s923A."}, {"n": 12, "topic": "AML / CTF", "stem": "An adviser receives a large number of small transactions from a client over several weeks that collectively amount to $85,000 — but each individual transaction is just under $10,000. What should the adviser consider?", "options": {"A": "Whether the pattern constitutes structuring — splitting transactions to avoid the AML reporting threshold", "B": "Nothing further — each individual transaction is below $10,000 so no reporting obligation arises", "C": "Whether to file a single aggregated TTR to AUSTRAC that covers the total of all transactions", "D": "Whether to file an unusual transaction report with APRA given the repeated payments"}, "correct": "A", "explanation": "✓ A — Under s142 of the AML/CTF Act, structuring (deliberately splitting transactions to avoid the $10,000 Threshold Transaction Report) is itself an offence. A pattern of transactions just below $10,000 over several weeks is a textbook structuring red flag and should prompt the adviser to consider whether to file a Suspicious Matter Report (SMR) to AUSTRAC.\n\n✗ B — The $10,000 threshold is not the only AML trigger; suspicion-based reporting (SMRs) applies at any amount.\n✗ C — TTRs apply per-transaction at the $10,000 threshold; you cannot aggregate them backwards. The correct response to a pattern is suspicion-based reporting, not aggregation.\n✗ D — AUSTRAC, not APRA, is the AML/CTF regulator."}, {"n": 13, "topic": "Privacy Act / APPs", "stem": "Under the Privacy Act, when is an entity permitted to use personal information for a secondary purpose without consent?", "options": {"A": "Never — client consent is always required before any secondary use of personal information", "B": "Where the secondary purpose is directly related to the primary purpose and the individual would reasonably expect it", "C": "Only with prior written approval obtained from the OAIC for the specific use", "D": "Only for direct marketing sent to existing clients with an active account"}, "correct": "B", "explanation": "✓ B — APP 6.2(a) permits use or disclosure of personal information for a secondary purpose without consent where: (i) the secondary purpose is related to the primary purpose (or directly related, for sensitive information), AND (ii) the individual would reasonably expect the use.\n\n✗ A — Consent is not always required; APP 6 contains a number of permitted exceptions.\n✗ C — There is no OAIC pre-approval scheme for secondary use.\n✗ D — Direct marketing has its own specific rules under APP 7, including opt-out requirements."}, {"n": 14, "topic": "TASA", "stem": "Which of the following scenarios would most likely constitute tax (financial) advice requiring TASA registration?", "options": {"A": "An adviser mentions that selling shares may trigger a capital gains tax event", "B": "An adviser notes that super contributions are taxed at 15%", "C": "An adviser explains that franking credits may reduce tax payable", "D": "An adviser constructs a detailed salary sacrifice strategy to minimise the client's marginal tax rate"}, "correct": "D", "explanation": "✓ D — Under TASA, tax (financial) advice means advice that relates to ascertaining or advising about liabilities, obligations or entitlements under a taxation law. A detailed salary sacrifice strategy specifically designed to minimise a client's marginal tax rate is advice on tax obligations and entitlements — it requires TPB registration as a tax (financial) adviser.\n\n✗ A — A general observation that a share sale may have CGT consequences, made incidentally to product advice, is likely within the incidental advice exception.\n✗ B — Stating a factual tax rate as background information is factual, not tax advice.\n✗ C — Explaining the general concept of franking credits is informational, not tax advice on a specific client's circumstances."}, {"n": 15, "topic": "DDO / TMD", "stem": "Under the Corporations Act, which of the following is the PRIMARY obligation of a product issuer under the Design and Distribution Obligations (DDO) regime?", "options": {"A": "To ensure that all distributors of the product hold and maintain a current AFSL", "B": "To independently review and approve all SOAs produced by authorised representatives", "C": "To obtain prior ASIC approval before making any new financial product available", "D": "To prepare a Target Market Determination for each product describing the class of consumers it is appropriate for"}, "correct": "D", "explanation": "✓ D — Under Part 7.8A, the central DDO obligation on issuers is to make a Target Market Determination (TMD) for each product that identifies the class of retail consumers for whom the product is likely to be appropriate, the distribution conditions, and the review triggers.\n\n✗ A — DDO operates within the existing AFSL regime; it does not impose its own licensing requirement.\n✗ B — DDO does not require issuers to review distributor SOAs.\n✗ C — There is no general ASIC pre-approval requirement for new products."}, {"n": 16, "topic": "FSG / Disclosure", "stem": "A client receives personal advice over the phone. The adviser does not provide an FSG before the call. Which of the following is correct?", "options": {"A": "Permissible — FSGs are not required when advice is delivered by telephone", "B": "Permissible — the FSG can be provided within 7 days after the phone call", "C": "A breach — the FSG must be provided before or at the time of providing advice", "D": "Not a breach — an FSG is only required when an SOA is also being provided"}, "correct": "C", "explanation": "✓ C — Section 941D requires the FSG to be given as soon as practicable after it becomes apparent the service will be (or is likely to be) provided, and in any event before the service is provided. For phone advice, this means before the personal advice is delivered.\n\n✗ A — The FSG obligation applies regardless of channel.\n✗ B — There is no general 7-day grace period for FSGs.\n✗ D — FSG and SOA are independent obligations; an FSG is required whenever the financial service is provided to a retail client, not only when an SOA is required."}, {"n": 17, "topic": "Scope of Advice", "stem": "A client requests scaled advice on superannuation only. The adviser discovers the client has no life insurance and three dependants. What is the MOST appropriate course of action for the adviser?", "options": {"A": "Ignore the insurance gap — it is outside the agreed scope of the engagement", "B": "Recommend insurance within the superannuation advice to address the gap", "C": "Refer the client to another adviser without disclosing the gap that has been identified", "D": "Note the gap, raise it with the client, and document it — either expand scope with client agreement or note the limitation"}, "correct": "D", "explanation": "✓ D — In scaled advice, the adviser must (i) identify any material gap revealed by the engagement, (ii) raise it with the client, and (iii) either expand scope with informed agreement or formally note the limitation in the SOA. Standard 6 requires consideration of the broad effects of acting on the advice — silently ignoring an insurance gap with three dependants would breach that.\n\n✗ A — Ignoring a material gap may breach Standard 6 and Standard 2.\n✗ B — Adding insurance advice without client agreement changes the scope without consent.\n✗ C — Referring without disclosing the gap is a Standard 5 communication failure."}, {"n": 18, "topic": "Behavioural Finance", "stem": "A client made significant profits investing in mining stocks during the last commodity boom. She now allocates 60% of her portfolio to mining stocks. Her behaviour is BEST described as:", "options": {"A": "A rational response to demonstrated sector expertise", "B": "Status quo bias — she is simply maintaining her existing allocation", "C": "Anchoring — she is fixated on the peak commodity prices she experienced", "D": "Availability bias — vivid past gains make mining feel less risky than it objectively is"}, "correct": "D", "explanation": "✓ D — Availability bias is the tendency to overweight information that is easily recalled — especially vivid, emotionally significant memories. A memorable run of profits makes mining feel less risky than it objectively is, driving over-concentration.\n\n✗ A — The allocation is driven by a memorable past experience, not genuine sector expertise.\n✗ B — Status quo bias involves inertia; here the client is actively choosing to over-concentrate.\n✗ C — Anchoring would involve fixation on a specific reference number (a price point), not on the broader experience of past gains."}, {"n": 19, "topic": "Behavioural Finance", "stem": "A client who is otherwise financially sophisticated insists on keeping $200,000 in a term deposit \"as a safety net\" despite having $800,000 in a diversified growth portfolio. This BEST illustrates:", "options": {"A": "Rational risk management appropriate to the client's age and circumstances", "B": "Status quo bias — the client simply has not got around to investing it", "C": "Mental accounting — treating the safety net as a separate bucket with different rules", "D": "Loss aversion applied uniformly across the entire portfolio"}, "correct": "C", "explanation": "✓ C — Mental accounting is the tendency to treat money differently depending on which mental \"bucket\" it occupies, even though all money is fungible. The growth portfolio already provides ample liquidity; the term deposit serves no rational diversification or liquidity purpose, but the client treats it as a separate \"safety\" bucket governed by different rules.\n\n✗ A — The allocation is not based on rational risk analysis; the existing portfolio already provides liquidity.\n✗ B — Status quo bias involves inertia; the client is actively choosing to ring-fence the term deposit.\n✗ D — Loss aversion would manifest uniformly; here the client is selectively risk-averse only on this bucket."}, {"n": 20, "topic": "SMSF / SIS Act", "stem": "An SMSF trustee wants to purchase a residential property for their adult child to live in as a tenant. The adviser should advise that:", "options": {"A": "This is permissible provided the SMSF charges the adult child the full current market rent", "B": "This is permissible as residential investment property is a generally stable SMSF investment", "C": "This is permissible provided the SMSF has a properly documented and compliant lease", "D": "This likely breaches the SIS Act in-house asset rules and the sole purpose test — the SMSF cannot hold property rented to a related party"}, "correct": "D", "explanation": "✓ D — An adult child is a \"related party\" under s10 of the SIS Act. Renting an SMSF residential property to a related party breaches both the sole purpose test (s62) and the in-house asset rules (Part 8) — regardless of whether market rent is paid. The only narrow exception is \"business real property\" (commercial property used wholly and exclusively for a business), which does not apply here.\n\n✗ A — Market rent does not cure the related-party defect for residential property.\n✗ B — Stability is irrelevant; the structural prohibition applies regardless.\n✗ C — A compliant lease does not cure a SIS Act breach."}, {"n": 21, "topic": "Behavioural Finance", "stem": "After a 15% market correction, a client calls their adviser saying \"I knew this would happen — the signs were obvious.\" This statement is BEST described as:", "options": {"A": "The client has genuinely good market insight and should be encouraged to rely on it", "B": "Confirmation bias — the client is selectively remembering information that supported the prediction", "C": "Hindsight bias — the client is rewriting their memory to believe they predicted the crash", "D": "Overconfidence in their ability to time the market"}, "correct": "C", "explanation": "✓ C — Hindsight bias is the tendency to believe, after an event, that one predicted or knew it would happen. \"I knew the market would crash\" said after a correction — when no prior protective action was taken — is the textbook statement of hindsight bias.\n\n✗ A — Genuine predictive insight would have produced prior protective action.\n✗ B — Confirmation bias is forward-looking; it involves seeking confirming information before an event. Hindsight bias is the retrospective rewriting of memory.\n✗ D — Overconfidence is forward-looking; hindsight bias is backward-looking."}, {"n": 22, "topic": "Behavioural Finance", "stem": "A client sold their entire share portfolio in March 2020 at market lows and moved to cash. Six months later, after markets had recovered significantly, they remain in cash. This pattern is BEST explained by:", "options": {"A": "Loss aversion and recency bias — fear of loss drove the initial sell, and recency bias now prevents reinvestment", "B": "Rational risk management — the client correctly identified and acted on market risk", "C": "Status quo bias — the client has simply become comfortable with holding cash", "D": "Anchoring — the client is fixated on the March 2020 prices as a reference point"}, "correct": "A", "explanation": "✓ A — Two biases operating together. Loss aversion caused the panic sell at market lows. Recency bias — overweighting the vividness of the crash — now prevents reinvestment even after significant recovery.\n\n✗ B — Selling at market lows and being unable to reinvest after a recovery is the opposite of rational risk management.\n✗ C — Status quo bias involves inertia; the client actively sold at a loss, which is more than inertia.\n✗ D — Anchoring contributes, but does not by itself explain both the sell decision AND the current reluctance to reinvest."}, {"n": 23, "topic": "Behavioural Finance", "stem": "During a bull market, a client doubles their equity allocation because \"everyone is making money in shares right now.\" This is BEST described as:", "options": {"A": "Rational momentum investing", "B": "Recency bias", "C": "Overconfidence", "D": "Herding behaviour"}, "correct": "D", "explanation": "✓ D — Herding describes the tendency to follow the investment decisions of others — making decisions based on what \"everyone is doing\" rather than on independent analysis of one's own circumstances. Doubling allocation because \"everyone is making money\" is a classic herding decision driven by social proof.\n\n✗ A — Rational momentum investing is based on systematic price-trend analysis, not on observing one's social circle.\n✗ B — Recency bias may contribute, but the defining feature is following the crowd, which is herding.\n✗ C — Overconfidence involves overestimating one's own predictive ability; here the trigger is what others are doing, not the client's own analysis."}, {"n": 24, "topic": "Conflicted Remuneration", "stem": "An investment company flies an adviser to an island resort once a year in recognition of funds placed with them. What type of benefit is this BEST classified as?", "options": {"A": "Volume-based commission", "B": "Soft-dollar benefit", "C": "Conflicted remuneration under s963A only", "D": "Permissible business expense"}, "correct": "B", "explanation": "✓ B — A resort trip provided in connection with funds placed with a product issuer is a non-cash benefit linked to recommendation behaviour. Non-cash benefits of this kind — travel, accommodation, conferences, entertainment provided by product manufacturers — are classified as \"soft-dollar benefits\". (It may also constitute conflicted remuneration under Part 7.7A Division 4, but the more precise initial characterisation is soft-dollar.)\n\n✗ A — Volume-based commission is a monetary cash payment; this is a non-cash benefit.\n✗ C — While the trip may also fall within conflicted remuneration analysis, the most precise initial characterisation is soft-dollar.\n✗ D — A trip provided by a product issuer for placing client funds is not the adviser's own business expense."}, {"n": 25, "topic": "General vs Personal Advice", "stem": "What is the key difference between general advice and factual information?", "options": {"A": "Factual information involves making a recommendation; general advice does not", "B": "General advice requires a full SOA; factual information requires no documentation", "C": "Factual information is objective data with no recommendation; general advice involves a recommendation about a financial product or strategy", "D": "There is no practical or regulatory distinction between general advice and factual information"}, "correct": "C", "explanation": "✓ C — Factual information is objective, verifiable data. General advice involves a recommendation or opinion about financial products or strategies, but is given without considering any specific person's circumstances.\n\n✗ A — Inverted: factual information involves no recommendation; general advice does.\n✗ B — General advice does not require an SOA; it requires an FSG and the general advice warning.\n✗ D — The distinction is legally significant — general advice triggers disclosure obligations (FSG + general advice warning) that factual information does not."}, {"n": 26, "topic": "Retail vs Wholesale", "stem": "Which of the following BEST describes a 'retail client' under the Corporations Act?", "options": {"A": "Any individual who invests more than $500,000", "B": "A client who invests only through managed funds", "C": "A client who holds an AFS licence", "D": "A client who does not meet the wholesale client threshold"}, "correct": "D", "explanation": "✓ D — Under s761G of the Corporations Act, the retail/wholesale distinction is defined by exclusion: a person is a retail client UNLESS they fall within one of the wholesale client categories. Wholesale thresholds include net assets exceeding $2.5M, gross income exceeding $250,000 p.a. for the past two years, certain product-specific thresholds, or being a professional investor.\n\n✗ A — $500,000 is one product-specific threshold for some products, but is not a general retail/wholesale boundary.\n✗ B — Investment vehicle does not determine status.\n✗ C — AFSL holders may be wholesale for some products, but holding an AFSL is not the test."}, {"n": 27, "topic": "Advice Classification", "stem": "An adviser at a seminar says: \"If anyone here is within 5 years of retirement, you should consider reducing equity exposure.\" Does this constitute personal advice?", "options": {"A": "No — no individual's specific circumstances were considered", "B": "Yes — the statement was made face-to-face", "C": "Yes — they addressed a specific group of attendees", "D": "No — seminars are exempt from advice classifications"}, "correct": "A", "explanation": "✓ A — Under s766B, personal advice requires consideration of one or more of the specific client's personal circumstances. A seminar addressing a demographic group (people within 5 years of retirement) does NOT consider any individual's specific situation — it is general advice.\n\n✗ C — Addressing a demographic group is not the same as considering individual circumstances.\n✗ B — Delivery medium does not determine the classification; personal advice can be delivered by email and general advice can be face-to-face.\n✗ D — There is no seminar exemption from the advice classification rules."}, {"n": 28, "topic": "Market Integrity", "stem": "A stockbroker places a trade on behalf of a client using information about another client's large pending order to benefit the first client's position. This conduct is BEST described as:", "options": {"A": "Insider trading — using material non-public information to trade in a security", "B": "Churning — excessive trading to generate commission without client benefit", "C": "Front-running — using non-public order flow information", "D": "Market manipulation — creating an artificial appearance of trading"}, "correct": "C", "explanation": "✓ C — Front-running involves using knowledge of a pending client order to trade in the same security before executing that client's order, profiting from the price movement the order will cause. It is a market integrity breach under the Corporations Act and ASIC market integrity rules.\n\n✗ A — Insider trading involves material non-public information about an entity, not order-flow information.\n✗ B — Churning is excessive trading to generate commissions; nothing here suggests excessive frequency.\n✗ D — Market manipulation involves creating misleading artificial trading activity; front-running exploits real order-flow information without creating fake activity."}, {"n": 29, "topic": "SOA Accuracy", "stem": "An adviser provides a client with a verbal recommendation and later provides a written SOA that contains different advice. Which of the following BEST describes the regulatory and ethical consequences?", "options": {"A": "The verbal recommendation is irrelevant — only the written SOA has legal effect", "B": "The verbal advice given first automatically overrides the written SOA", "C": "The client is entitled to choose which version of the advice to follow", "D": "The inconsistency is a serious compliance issue — the SOA must accurately reflect the advice actually given"}, "correct": "D", "explanation": "✓ D — Standard 9 prohibits misleading conduct and Standard 8 requires accurate records. An SOA that records different advice from what was actually verbally given is inaccurate and potentially misleading. s947B also requires the SOA to set out the advice actually given.\n\n✗ A — Verbal advice given to a client is part of the advice engagement; the SOA must reflect it.\n✗ B — Neither version automatically overrides the other; the issue is the inconsistency itself.\n✗ C — Leaving the client to pick between inconsistent versions does not cure the compliance failure."}, {"n": 30, "topic": "Time-Critical Advice", "stem": "An adviser gives verbal personal advice to a retail client in a time-critical situation and makes a detailed contemporaneous file note. Does the file note satisfy the documentation obligation under the Corporations Act?", "options": {"A": "Yes — a detailed and contemporaneous file note satisfies the documentation obligation", "B": "No — under s946C, a written SOA must still be provided as soon as practicable after the advice is given", "C": "Yes — provided the client separately acknowledges the verbal advice in writing", "D": "Yes — a file note is equivalent to an ROA and satisfies the Corporations Act requirements"}, "correct": "B", "explanation": "✓ B — Under s946C, where personal advice is given in time-critical circumstances, the written SOA is permitted to follow rather than precede the advice — but it must still be provided as soon as practicable and within five business days after the advice is given. A file note is an internal record; it is not a substitute for the SOA.\n\n✗ A — A file note is an internal record, not a client-facing advice document.\n✗ D — A file note is neither an SOA nor an ROA.\n✗ C — Client acknowledgment of verbal advice does not replace the SOA obligation."}]};
+
+// Build a flat list of all questions in order
+const allQuestions = [];
+EXAM.scenario.questions.forEach((q, i) => {
+  allQuestions.push({
+    n: q.n,
+    scenarioFirst: i === 0,
+    scenarioContext: i === 0 ? EXAM.scenario : null,
+    topic: 'Scenario · ' + EXAM.scenario.id,
+    stem: q.stem,
+    options: q.options,
+    correct: q.correct,
+    explanation: q.explanation
+  });
+});
+EXAM.standalone.forEach(q => {
+  allQuestions.push({
+    n: q.n,
+    scenarioFirst: false,
+    scenarioContext: null,
+    topic: q.topic,
+    stem: q.stem,
+    options: q.options,
+    correct: q.correct,
+    explanation: q.explanation
+  });
+});
+
+const TOTAL = allQuestions.length;
+const answers = new Array(TOTAL).fill(null);
+let currentIdx = 0;
+let timerInterval = null;
+let timeRemaining = EXAM.duration_seconds;
+let scenarioCollapsedState = false;
+let examStartedAt = null;
+let examFinishedAt = null;
+let studentName = '';
+
+// Document setup
+document.getElementById('cover-count').textContent = TOTAL;
+document.getElementById('tot-q').textContent = TOTAL;
+document.getElementById('total-count').textContent = TOTAL;
+
+// ---------- Start ----------
+document.getElementById('start-btn').addEventListener('click', () => {
+  const nameInput = document.getElementById('student-name').value.trim();
+  if (!nameInput) {
+    document.getElementById('student-name').focus();
+    document.getElementById('student-name').style.borderBottomColor = 'var(--accent)';
+    document.getElementById('student-name').placeholder = 'Please enter your name to begin';
+    return;
+  }
+  studentName = nameInput;
+  document.getElementById('header-name').textContent = studentName;
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('exam').classList.remove('hidden');
+  examStartedAt = new Date();
+  renderQuestion();
+  renderPills();
+  startTimer();
+});
+
+// ---------- Timer ----------
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      timeUp();
+    }
+  }, 1000);
+}
+function updTimerEl() { return document.getElementById('timer'); }
+function updateTimerDisplay() {
+  const el = updTimerEl();
+  const m = Math.floor(timeRemaining / 60);
+  const s = timeRemaining % 60;
+  el.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+  if (timeRemaining <= 300) el.classList.add('warn');
+}
+function timeUp() {
+  document.getElementById('time-modal').classList.add('show');
+  document.getElementById('time-ok').addEventListener('click', submitExam, { once: true });
+}
+
+// ---------- Render question ----------
+function renderQuestion() {
+  const q = allQuestions[currentIdx];
+  document.getElementById('cur-q').textContent = currentIdx + 1;
+  document.getElementById('prog-fill').style.width = ((currentIdx + 1) / TOTAL * 100) + '%';
+
+  const container = document.getElementById('question-container');
+  container.innerHTML = '';
+
+  // Scenario context: show the full narrative on every question in the scenario block
+  if (q.topic && q.topic.startsWith('Scenario')) {
+    const scen = EXAM.scenario;
+    const box = document.createElement('div');
+    box.className = 'scenario-box' + (q.scenarioFirst ? '' : ' scenario-box-continued');
+    // Persist collapse state across navigation using a module-level variable (works on file://)
+    const isCollapsed = scenarioCollapsedState === true && !q.scenarioFirst;
+    box.innerHTML = `
+      <div class="scenario-head">
+        <div class="label">${scen.id} · ${q.scenarioFirst ? 'Scenario' : 'Scenario reference'}</div>
+        ${!q.scenarioFirst ? `<button type="button" class="scenario-toggle" id="scenario-toggle">${isCollapsed ? 'Show narrative ▾' : 'Hide narrative ▴'}</button>` : ''}
+      </div>
+      <div class="scenario-body" id="scenario-body" style="${isCollapsed ? 'display:none;' : ''}">
+        <h2>${scen.title}</h2>
+        <div class="narrative">${escapeHtml(scen.narrative)}</div>
+      </div>
+      ${!q.scenarioFirst ? '<div class="scenario-jump"><a href="#question-card-anchor">↓ Jump to question ' + q.n + '</a></div>' : ''}
+    `;
+    container.appendChild(box);
+
+    if (!q.scenarioFirst) {
+      const toggle = box.querySelector('#scenario-toggle');
+      const body = box.querySelector('#scenario-body');
+      toggle.addEventListener('click', () => {
+        const hidden = body.style.display === 'none';
+        body.style.display = hidden ? 'block' : 'none';
+        toggle.textContent = hidden ? 'Hide narrative ▴' : 'Show narrative ▾';
+        scenarioCollapsedState = !hidden;
+      });
+    }
+  }
+
+  // Question card
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.id = 'question-card-anchor';
+  card.innerHTML = `
+    <div class="q-meta">
+      <div class="q-number">QUESTION ${q.n}</div>
+      <div class="q-topic">${q.topic}</div>
+    </div>
+    <div class="q-stem">${escapeHtml(q.stem)}</div>
+    <div class="options" id="options"></div>
+  `;
+  container.appendChild(card);
+
+  const optsDiv = card.querySelector('#options');
+  ['A', 'B', 'C', 'D'].forEach(letter => {
+    const opt = document.createElement('label');
+    opt.className = 'option';
+    if (answers[currentIdx] === letter) opt.classList.add('selected');
+    opt.innerHTML = `
+      <span class="option-letter">${letter}</span>
+      <span class="option-text">${escapeHtml(q.options[letter])}</span>
+      <input type="radio" name="q${currentIdx}" value="${letter}">
+    `;
+    opt.addEventListener('click', () => {
+      answers[currentIdx] = letter;
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      updatePill(currentIdx);
+    });
+    optsDiv.appendChild(opt);
+  });
+
+  // Nav button state
+  document.getElementById('prev-btn').disabled = currentIdx === 0;
+  document.getElementById('next-btn').disabled = currentIdx === TOTAL - 1;
+
+  // scroll to top of exam content
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------- Pills ----------
+function renderPills() {
+  const pills = document.getElementById('pills');
+  pills.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const p = document.createElement('div');
+    p.className = 'pill';
+    if (answers[i]) p.classList.add('answered');
+    if (i === currentIdx) p.classList.add('current');
+    p.textContent = i + 1;
+    p.addEventListener('click', () => { currentIdx = i; renderQuestion(); renderPills(); });
+    pills.appendChild(p);
+  }
+}
+function updatePill(idx) {
+  const pills = document.querySelectorAll('.pill');
+  if (pills[idx]) pills[idx].classList.add('answered');
+}
+
+// ---------- Nav ----------
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (currentIdx > 0) { currentIdx--; renderQuestion(); renderPills(); }
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (currentIdx < TOTAL - 1) { currentIdx++; renderQuestion(); renderPills(); }
+});
+
+// ---------- Submit ----------
+document.getElementById('submit-btn').addEventListener('click', () => {
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('answered-count').textContent = answered;
+  if (answered < TOTAL) {
+    document.getElementById('submit-modal-text').innerHTML =
+      `You have answered <strong>${answered}</strong> of <strong>${TOTAL}</strong> questions. Once submitted, you cannot change your answers.`;
+  } else {
+    document.getElementById('submit-modal-text').innerHTML =
+      `You have answered all <strong>${TOTAL}</strong> questions. Once submitted, you cannot change your answers.`;
+  }
+  document.getElementById('submit-modal').classList.add('show');
+});
+document.getElementById('submit-cancel').addEventListener('click', () => {
+  document.getElementById('submit-modal').classList.remove('show');
+});
+document.getElementById('submit-confirm').addEventListener('click', submitExam);
+
+function submitExam() {
+  if (timerInterval) clearInterval(timerInterval);
+  examFinishedAt = new Date();
+  document.getElementById('submit-modal').classList.remove('show');
+  document.getElementById('time-modal').classList.remove('show');
+  document.getElementById('exam').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  renderResults();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ---------- Results ----------
+function renderResults() {
+  let correct = 0;
+  answers.forEach((a, i) => { if (a === allQuestions[i].correct) correct++; });
+  const wrong = answers.filter((a, i) => a !== null && a !== allQuestions[i].correct).length;
+  const skipped = answers.filter(a => a === null).length;
+  const pct = Math.round((correct / TOTAL) * 100);
+  const passed = pct >= EXAM.pass_mark;
+
+  document.getElementById('result-name').textContent = studentName;
+  const dateStr = examFinishedAt.toLocaleString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  document.getElementById('result-date').textContent = 'Completed ' + dateStr;
+
+  const scoreEl = document.getElementById('score-big');
+  scoreEl.innerHTML = pct + '<span class="pct">%</span>';
+  scoreEl.classList.add(passed ? 'pass' : 'fail');
+
+  document.getElementById('stat-correct').textContent = correct + ' / ' + TOTAL;
+  document.getElementById('stat-wrong').textContent = wrong + (skipped > 0 ? ' (+' + skipped + ' blank)' : '');
+
+  const elapsedSec = Math.floor((examFinishedAt - examStartedAt) / 1000);
+  const em = Math.floor(elapsedSec / 60);
+  const es = elapsedSec % 60;
+  document.getElementById('stat-time').textContent = em + 'm ' + es + 's';
+
+  const verdict = document.getElementById('verdict');
+  verdict.classList.add(passed ? 'pass' : 'fail');
+  document.getElementById('verdict-title').textContent = passed ? 'Pass — above the 70% benchmark' : 'Below the 70% pass mark';
+  document.getElementById('verdict-text').textContent = passed
+    ? "You scored above the practice benchmark. Review the explanations for any wrong answers below to consolidate weak areas before the real exam."
+    : "Focus on the topics flagged as incorrect below. The explanations identify the underlying rule or framework — use these to study before the real exam.";
+
+  renderReview();
+}
+
+function renderReview() {
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+
+  allQuestions.forEach((q, i) => {
+    const userAnswer = answers[i];
+    const isCorrect = userAnswer === q.correct;
+    const status = userAnswer === null ? 'skipped' : (isCorrect ? 'correct' : 'wrong');
+    const statusText = userAnswer === null ? 'Not answered' : (isCorrect ? 'Correct' : 'Incorrect');
+
+    const item = document.createElement('div');
+    item.className = 'review-item';
+
+    let optsHtml = '';
+    ['A', 'B', 'C', 'D'].forEach(letter => {
+      let classes = 'review-opt';
+      let marker = '';
+      if (letter === q.correct) { classes += ' correct-answer'; marker = '✓ Correct answer'; }
+      if (letter === userAnswer && letter !== q.correct) { classes += ' your-wrong'; marker = '✗ Your answer'; }
+      else if (letter === userAnswer && letter === q.correct) { marker = '✓ Your answer'; }
+      optsHtml += `
+        <div class="${classes}">
+          <span class="letter">${letter}</span>
+          <span style="flex:1">${escapeHtml(q.options[letter])}</span>
+          ${marker ? `<span class="marker">${marker}</span>` : ''}
+        </div>
+      `;
+    });
+
+    item.innerHTML = `
+      <div class="review-head">
+        <div>
+          <div class="review-q-num">Q${q.n} &middot; ${q.topic}</div>
+        </div>
+        <div class="review-status ${status}">${statusText}</div>
+      </div>
+      <div class="review-stem">${escapeHtml(q.stem)}</div>
+      <div class="review-options">${optsHtml}</div>
+      <div class="explanation"><strong>Reasoning</strong>${escapeHtml(q.explanation)}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+// ---------- Helpers ----------
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Prevent accidental nav
+window.addEventListener('beforeunload', (e) => {
+  if (examStartedAt && !examFinishedAt) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// Enter key on name field submits
+document.getElementById('student-name').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('start-btn').click();
+});
+</script>
+</body>
+</html>
